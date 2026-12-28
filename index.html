@@ -784,7 +784,7 @@
                 { n: "阿里巴巴 人工智能训练师证书 (高级) (2025.11)", i: "证书3.jpg" },
                 { n: "阿里巴巴 人工智能训练师证书 (初级) (2025.11)", i: "证书4.jpg" }
             ],
-            edu: { s: "浙江水利水电学院", m: "机器人工程（本科 大二）", t: "2025.09 - 2029.06", pills: ["GPA 3.6/5 (前 1%)", "CET-4: 535", "CET-6: 457"] }
+            edu: { s: "浙江水利水电学院", m: "机器人工程（本科 大二）", t: "2025.09 - 2029.06" }
         };
 
        const $ = id => document.getElementById(id);
@@ -926,7 +926,6 @@
                                 <div style="color:var(--neon-cyan); font-weight:700; margin-top:0.25rem;">${resumeData.edu.m}</div>
                                 <div style="font-size:0.84rem; color:var(--text-muted); margin-top:0.2rem;">${resumeData.edu.t}</div>
                             </div>
-                            <div class="edu-pills">${resumeData.edu.pills.map(p => `<span class="edu-pill">${p}</span>`).join('')}</div>
                         </div>
                     </div>
                     <div class="card">
