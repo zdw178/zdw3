@@ -270,11 +270,11 @@
         imgs[key].src = src; imgs[key].onload = () => imgLoaded[key] = true;
         imgs[key].onerror = () => { console.warn(`图片 ${src} 加载失败，将使用Fallback处理。`); imgLoaded[key] = false; };
     }
-    setupImage('red', '火无极.png'); setupImage('blue', '沧海.png'); setupImage('gold', '光影驹.png');
-    setupImage('minion_dog', '刀盾.jpg'); setupImage('boss_p1', '糖丸奶龙1.png'); 
+    setupImage('red', '火无极.webp'); setupImage('blue', '沧海.webp'); setupImage('gold', '光影驹.webp');
+    setupImage('minion_dog', '刀盾.jpg'); setupImage('boss_p1', '糖丸奶龙1.webp'); 
     
     // 【修复名称确保读取】
-    setupImage('boss_p2', '暴躁大奶龙1.png'); 
+    setupImage('boss_p2', '暴躁大奶龙1.webp'); 
 
     const PlaneConfig = {
         red: { name: '火无极', color: '#ff2a2a', spd: 8, dmg: 25, fireRate: 6, bulletType: 'rapid', ultType: 'homing', bulletDmg: 1 },
