@@ -443,10 +443,10 @@
                 <article class="article-card scroll-reveal" onclick="navTo('games')">
                     <div class="article-cover"><img src="10002.webp" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23cbd5e1%22 /><text x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23475569%22 text-anchor=%22middle%22 dy=%22.3em%22>图片丢失</text></svg>'"></div>
                     <div class="article-info">
-                        <div class="article-meta"><span>📅 2026-03</span> <span>🎮 GAMING</span></div>
-                        <h3 class="article-title">🚀 WEB GAME // 极速射击</h3>
-                        <div class="article-desc">Interactive Experience. 独立开发的沉浸式前端互动工坊，即点即玩。</div>
-                        <span class="article-enter">立即开玩 →</span>
+                        <div class="article-meta"><span>📅 2026-03</span> <span>✨ CREATIONS</span></div>
+                        <h3 class="article-title">✨ MAKER LAB // 造物天堂</h3>
+                        <div class="article-desc">Creative Playground. 收录独立打造的创意小网页、互动动效与前端小游戏，即点即玩。</div>
+                        <span class="article-enter">进入造物天堂 →</span>
                     </div>
                 </article>
 
@@ -581,7 +581,7 @@
                 </div>
                 <div class="cyber-cards-orbit" id="cyber-cards-container">
                     <div class="cyber-card-anchor" style="--deg: 0deg;"><div class="cyber-card-item" style="--orb-color: #a855f7;" data-label="关于我" data-code="PROFILE // 个人档案" onclick="navTo('resume')"><span class="cyber-card-icon">👨‍💻</span><div>关于我<small>PROFILE</small></div></div></div>
-                    <div class="cyber-card-anchor" style="--deg: 72deg;"><div class="cyber-card-item" style="--orb-color: #f43f5e;" data-label="奶龙危机" data-code="ARCADE // 前端小游戏" onclick="navTo('games')"><span class="cyber-card-icon">🚀</span><div>奶龙危机<small>ARCADE</small></div></div></div>
+                    <div class="cyber-card-anchor" style="--deg: 72deg;"><div class="cyber-card-item" style="--orb-color: #f43f5e;" data-label="造物天堂" data-code="MAKER // 小网页与小游戏" onclick="navTo('games')"><span class="cyber-card-icon">✨</span><div>造物天堂<small>MAKER LAB</small></div></div></div>
                     <div class="cyber-card-anchor" style="--deg: 144deg;"><div class="cyber-card-item" style="--orb-color: #10b981;" data-label="光影切片" data-code="GALLERY // 摄影相册" onclick="navTo('photo')"><span class="cyber-card-icon">🎞️</span><div>光影切片<small>GALLERY</small></div></div></div>
                     <div class="cyber-card-anchor" style="--deg: 216deg;"><div class="cyber-card-item" style="--orb-color: #f59e0b;" data-label="水院风华" data-code="CAMPUS // 校园指南" onclick="navTo('school')"><span class="cyber-card-icon">🏫</span><div>水院风华<small>CAMPUS</small></div></div></div>
                     <div class="cyber-card-anchor" style="--deg: 288deg;"><div class="cyber-card-item" style="--orb-color: #22d3ee;" data-label="AI工作室" data-code="AIGC // 漫剧创作" onclick="navTo('aicomic')"><span class="cyber-card-icon">🎬</span><div>AI工作室<small>AIGC</small></div></div></div>
@@ -632,14 +632,18 @@
 
     <main id="view-games" class="view">
         <div class="container content-wrap">
-            <h2 class="section-title">网页小游戏</h2>
+            <h2 class="section-title">✨ 造物天堂</h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin: -0.6rem 0 1.4rem;">收录我独立打造的创意小网页、互动动效与前端小游戏，即点即玩，持续上新中。</p>
             <div class="card" style="display: flex; flex-direction: column; gap: 1rem; position: relative;">
-                <img src="奶龙危机.png" alt="奶龙危机" loading="lazy" style="width: 100%; border-radius: 8px; box-shadow: var(--shadow-sm);">
+                <img src="奶龙危机.png" alt="奶龙危机" loading="lazy" style="width: 100%; border-radius: 12px; box-shadow: var(--shadow-sm);">
                 <div>
-                    <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 0.5rem;">飞机大战——《奶龙危机》</h3>
-                    <p style="font-size: 0.95rem; margin-bottom: 1rem; color: var(--text-main);">运用 Gemini 独立开发的网页互动小游戏，包含碰撞检测、动态敌机生成等前端逻辑，快来体验一下吧！</p>
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
+                        <h3 style="color: var(--primary); font-size: 1.35rem; margin: 0;">🚀 飞机大战——《奶龙危机》</h3>
+                        <span class="project-role">🎮 网页小游戏</span>
+                    </div>
+                    <p style="font-size: 0.95rem; margin: 0; color: var(--text-main);">运用 Gemini 独立开发的网页互动小游戏，包含碰撞检测、动态敌机生成等前端逻辑，快来体验一下吧！</p>
                 </div>
-                <button class="btn btn-primary" onclick="openGame('飞机大战——《奶龙危机》')" style="width: 100%; padding: 1rem; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);">▶️ 点击开始游戏</button>
+                <button class="btn btn-primary" onclick="openGame('飞机大战——《奶龙危机》')" style="width: 100%; padding: 0.95rem; font-size: 1.05rem; box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);">▶️ 点击开始游戏</button>
             </div>
         </div>
     </main>
