@@ -11,6 +11,7 @@
             --glass: rgba(8, 13, 26, 0.84);
         }
         * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+        input, textarea { user-select: text; -webkit-user-select: text; }
         body {
             margin: 0; overflow: hidden; background: #04060e; color: #f8fafc;
             font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
@@ -65,6 +66,7 @@
             display: none; align-items: center; gap: 6px;
         }
         #top-right-tools.show { display: flex; }
+        #top-right-tools.coop-pos { right: auto; left: 50%; transform: translateX(-50%); top: 10px; flex-direction: column; gap: 4px; }
         .hud-pill-btn {
             pointer-events: auto; cursor: pointer;
             background: rgba(6, 11, 24, 0.78); color: #e2e8f0;
@@ -159,9 +161,13 @@
         .pilot-input {
             background: rgba(15, 23, 42, 0.78); border: 1.5px solid rgba(34, 211, 238, 0.45);
             border-radius: 10px; color: #fff; padding: 7px 12px; font-size: 13px; font-weight: 700;
-            width: 140px; text-align: center; outline: none;
+            width: 156px; text-align: center; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
         }
         .pilot-input:focus { border-color: var(--blue); box-shadow: 0 0 12px rgba(34, 211, 238, 0.35); }
+        .pilot-input.input-error { border-color: var(--red); box-shadow: 0 0 14px rgba(255, 59, 92, 0.55); animation: inputShake 0.32s ease; }
+        @keyframes inputShake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 50%{transform:translateX(6px);} 75%{transform:translateX(-4px);} }
+        .pilot-error-tip { font-size: 12px; font-weight: 700; color: #fda4af; min-height: 16px; margin: -6px 0 8px; opacity: 0; transition: opacity 0.2s; }
+        .pilot-error-tip.show { opacity: 1; }
 
         .seg-group { display: inline-flex; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 3px; gap: 3px; }
         .seg-btn {
@@ -268,12 +274,13 @@
         <div class="game-sub">CYBER STRIKE // ARCADE REMASTERED</div>
 
         <div class="hangar-row">
-            <input type="text" id="player-name-input" class="pilot-input" maxlength="10" placeholder="飞行员昵称">
+            <input type="text" id="player-name-input" class="pilot-input" maxlength="10" placeholder="请输入飞行员昵称" autocomplete="off">
             <div class="seg-group">
                 <button class="seg-btn active" id="mode-solo" onclick="setMode(false)">单人出击</button>
                 <button class="seg-btn" id="mode-coop" onclick="setMode(true)">双人协同</button>
             </div>
         </div>
+        <div id="pilot-error-tip" class="pilot-error-tip">⚠️ 请先输入飞行员昵称再出击</div>
 
         <div class="hangar-row">
             <div class="seg-group">
@@ -409,14 +416,23 @@
     };
 
     let appState = {
-        playerName: localStorage.getItem('nailong_pilot_id') || '白糖',
+        playerName: '',
         isCoop: false, difficulty: 2, p1Plane: 'red', p2Plane: 'blue',
         selectingP2: false, autoFire: true
     };
-    document.getElementById('player-name-input').value = appState.playerName;
+    const pilotInputEl = document.getElementById('player-name-input');
+    const pilotErrEl = document.getElementById('pilot-error-tip');
+    pilotInputEl.value = '';
+    pilotInputEl.addEventListener('input', () => {
+        pilotInputEl.classList.remove('input-error');
+        pilotErrEl.classList.remove('show');
+    });
+    pilotInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); handleLaunchClick(); }
+    });
 
     let gameEnv = {
-        running: false, gameOver: false, paused: false,
+        running: false, gameOver: false, paused: false, runId: 0,
         time: 0, spawnAcc: 0, bomberAcc: 0,
         shakeTime: 0, shakeMag: 0, damageFlash: 0,
         warningActive: false, bossTriggered: false,
@@ -453,6 +469,8 @@
         if (e.key.length === 1) keys[e.key.toLowerCase()] = false;
         keys[e.code] = false;
     });
+    window.addEventListener('blur', () => { Object.keys(keys).forEach(k => keys[k] = false); pointer.active = false; });
+    window.addEventListener('pagehide', () => { stopBossBGM(); });
 
     function updatePointerFromEvent(e) {
         const rect = canvas.getBoundingClientRect();
@@ -522,9 +540,22 @@
         document.getElementById(`card-${type}`).classList.add(`active-${type}`);
         if (!appState.selectingP2) appState.p1Plane = type; else appState.p2Plane = type;
     }
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
     function handleLaunchClick() {
-        appState.playerName = document.getElementById('player-name-input').value.trim() || '白糖';
-        try { localStorage.setItem('nailong_pilot_id', appState.playerName); } catch (_) {}
+        const rawName = pilotInputEl.value.trim();
+        if (!rawName) {
+            pilotInputEl.classList.remove('input-error');
+            void pilotInputEl.offsetWidth;
+            pilotInputEl.classList.add('input-error');
+            pilotErrEl.classList.add('show');
+            pilotInputEl.focus();
+            return;
+        }
+        pilotInputEl.classList.remove('input-error');
+        pilotErrEl.classList.remove('show');
+        appState.playerName = rawName;
         if (appState.isCoop && !appState.selectingP2) {
             appState.selectingP2 = true;
             document.getElementById('select-subtitle').textContent = '步骤 2/2：选择 P2 战机';
@@ -542,7 +573,7 @@
         document.getElementById('tab-solo').className = `lb-tab ${mode === 'solo' ? 'active' : ''}`;
         document.getElementById('tab-coop').className = `lb-tab ${mode === 'coop' ? 'active' : ''}`;
         let data = getLB()[mode];
-        let html = data.map((d, i) => `<div class="lb-row"><span>#${i + 1} ${d.name}</span><span style="color:var(--gold)">${d.dmg.toLocaleString()} DMG${d.score ? ` · <small style="color:var(--green)">${d.score.toLocaleString()} PTS</small>` : ''}</span></div>`).join('');
+        let html = data.map((d, i) => `<div class="lb-row"><span>#${i + 1} ${escapeHtml(d.name)}</span><span style="color:var(--gold)">${d.dmg.toLocaleString()} DMG${d.score ? ` · <small style="color:var(--green)">${d.score.toLocaleString()} PTS</small>` : ''}</span></div>`).join('');
         document.getElementById('lb-content').innerHTML = html || '<div style="text-align:center; color:#94a3b8; margin-top:70px;">暂无战绩，快去打一局吧！</div>';
     }
 
@@ -706,7 +737,7 @@
             if (this.fireTimer > 0) this.fireTimer -= dt;
             this.isFiringLaser = false;
 
-            const wantsFire = (!this.isP2 && appState.autoFire) || keys[this.ctrl.fire] || (this.isP2 && keys['Numpad1']);
+            const wantsFire = appState.autoFire || keys[this.ctrl.fire] || (this.isP2 && keys['Numpad1']);
             if (wantsFire && !this.isUlt) {
                 if (this.cfg.bulletType === 'laser') {
                     this.isFiringLaser = true;
@@ -894,6 +925,10 @@
 
             document.getElementById('boss-hud').style.display = 'block';
             document.getElementById('boss-name-label').textContent = '⚠️ PHASE I · 糖丸奶龙';
+            const fillEl = document.getElementById('boss-hp-fill');
+            fillEl.style.width = '100%';
+            fillEl.style.background = 'linear-gradient(90deg, #ff3b5c, #f472b6)';
+            document.getElementById('boss-hp-pct').innerText = '100%';
         }
         draw() {
             if (this.dead) return;
@@ -1117,6 +1152,7 @@
 
     function triggerBossWarning() {
         if (gameEnv.bossTriggered) return;
+        const myRunId = gameEnv.runId;
         gameEnv.bossTriggered = true; gameEnv.warningActive = true;
         entities.enemies.forEach(e => spawnParticles(e.x, e.y, 16, '#ff3b5c'));
         entities.enemies = [];
@@ -1124,8 +1160,9 @@
         const banner = document.getElementById('warning-banner');
         banner.classList.add('show');
         playWeaponSFX('warning');
-        setTimeout(() => { if (gameEnv.running && !gameEnv.gameOver) playWeaponSFX('warning'); }, 650);
+        setTimeout(() => { if (myRunId === gameEnv.runId && gameEnv.running && !gameEnv.gameOver) playWeaponSFX('warning'); }, 650);
         setTimeout(() => {
+            if (myRunId !== gameEnv.runId) return;
             banner.classList.remove('show');
             gameEnv.warningActive = false;
             if (!gameEnv.running || gameEnv.gameOver) return;
@@ -1187,6 +1224,9 @@
 
     function startGame() {
         if (audioCtx.state === 'suspended') audioCtx.resume();
+        Object.keys(keys).forEach(k => keys[k] = false);
+        pointer.active = false;
+        const myRunId = ++gameEnv.runId;
         Object.assign(gameEnv, {
             running: true, gameOver: false, paused: false, time: 0, spawnAcc: 0, bomberAcc: 0,
             shakeTime: 0, shakeMag: 0, damageFlash: 0, warningActive: false, bossTriggered: false,
@@ -1205,12 +1245,14 @@
         entities.players.push(new Player(1, false, appState.p1Plane));
         document.getElementById('p1-name').innerText = appState.playerName;
         document.getElementById('p1-hud').classList.add('hud-active');
-        document.getElementById('top-right-tools').classList.add('show');
+        const tools = document.getElementById('top-right-tools');
+        tools.classList.add('show');
+        tools.classList.toggle('coop-pos', appState.isCoop);
         document.getElementById('bottom-bar').classList.add('show');
 
         const hint = document.getElementById('controls-hint');
         hint.classList.remove('faded');
-        setTimeout(() => { if (gameEnv.running) hint.classList.add('faded'); }, 5000);
+        setTimeout(() => { if (myRunId === gameEnv.runId && gameEnv.running) hint.classList.add('faded'); }, 5000);
 
         if (appState.isCoop) {
             entities.players.push(new Player(2, true, appState.p2Plane));
@@ -1245,10 +1287,11 @@
         requestAnimationFrame(loop);
     }
     function abortGameConfirm() { gameEnv.paused = false; document.getElementById('screen-pause').classList.add('hidden'); exitToMenu(); }
-    function stopBossBGM() { bossSound.pause(); bossSound.currentTime = 0; stampedeSound.pause(); stampedeSound.currentTime = 0; }
+    function stopBossBGM() { bossSound.pause(); bossSound.currentTime = 0; stampedeSound.pause(); stampedeSound.currentTime = 0; hitSound.pause(); hitSound.currentTime = 0; }
 
     function triggerGameOver(isWin) {
         if (gameEnv.gameOver) return;
+        const myRunId = gameEnv.runId;
         gameEnv.gameOver = true;
         document.getElementById('boss-hud').style.display = 'none';
         document.getElementById('top-right-tools').classList.remove('show');
@@ -1262,7 +1305,10 @@
         ft.style.textShadow = isWin ? "0 0 22px var(--blue)" : "0 0 22px red";
         ft.style.opacity = 1;
         stopBossBGM();
-        setTimeout(() => { ft.style.opacity = 0; showEndScreen(isWin); }, 2000);
+        setTimeout(() => {
+            if (myRunId !== gameEnv.runId) return;
+            ft.style.opacity = 0; showEndScreen(isWin);
+        }, 2000);
     }
 
     function showEndScreen(isWin) {
@@ -1279,7 +1325,9 @@
     }
 
     function exitToMenu() {
+        gameEnv.runId++;
         gameEnv.running = false;
+        document.getElementById('floating-text').style.opacity = 0;
         document.getElementById('p1-hud').classList.remove('hud-active');
         document.getElementById('p2-hud').classList.remove('hud-active');
         document.getElementById('top-right-tools').classList.remove('show');

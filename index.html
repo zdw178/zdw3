@@ -125,6 +125,10 @@
         .profile-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #0b1120; display: block; }
         .profile-name { font-size: 1.4rem; font-weight: 900; color: var(--text-strong); margin: 0 0 0.25rem; letter-spacing: 1px; }
         .profile-desc { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; margin: 0; }
+        .xhs-link-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 0.65rem; padding: 0.56rem 0.9rem; border-radius: 12px; font-size: 0.82rem; font-weight: 700; color: #f8fafc; text-decoration: none; background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.14); transition: var(--transition); }
+        .xhs-link-btn:hover { background: rgba(255, 36, 66, 0.14); border-color: rgba(255, 77, 109, 0.55); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255, 36, 66, 0.16); }
+        .xhs-link-sub { font-size: 0.74rem; font-weight: 600; color: rgba(226, 232, 240, 0.72); }
+        .xhs-link-btn:hover .xhs-link-sub { color: #fda4af; }
         .article-card { position: relative; display: flex; flex-direction: column; background: linear-gradient(135deg, rgba(255, 255, 255, 0.085) 0%, var(--surface) 45%, rgba(12, 18, 36, 0.72) 100%); border-radius: 22px; border: 1.5px solid rgba(255, 255, 255, 0.2); overflow: hidden; opacity: var(--card-opacity); transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease, backdrop-filter 0.45s ease; box-shadow: 0 12px 30px rgba(2, 6, 23, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.35), inset 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 -1.5px 0 rgba(255, 255, 255, 0.08); backdrop-filter: blur(var(--card-blur)) saturate(160%); -webkit-backdrop-filter: blur(var(--card-blur)) saturate(160%); cursor: pointer; --mx: 50%; --my: 50%; }
         /* 玻璃表面折射光泽 + 光标聚光灯 */
         .article-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(340px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.18), rgba(34, 211, 238, 0.14) 28%, rgba(168, 85, 247, 0.1) 52%, transparent 72%), linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 32%, transparent 68%, rgba(34, 211, 238, 0.08) 100%); opacity: 0.4; transition: opacity 0.35s ease; pointer-events: none; z-index: 4; mix-blend-mode: screen; }
@@ -271,24 +275,35 @@
         .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; }
         .project-card:first-child:nth-last-child(odd) { grid-column: 1 / -1; border-color: rgba(34, 211, 238, 0.28); background: linear-gradient(135deg, rgba(14, 22, 44, 0.72), rgba(10, 15, 32, 0.62)); }
         @media (max-width: 720px) { .project-grid { grid-template-columns: 1fr; } .project-card:first-child:nth-last-child(odd) { grid-column: auto; } }
-        .project-card { background: rgba(7, 11, 23, 0.54); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; transition: var(--transition); }
-        .project-card:hover { border-color: rgba(168, 85, 247, 0.48); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.42); }
-        .project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
-        .project-title { font-size: 1.06rem; font-weight: 800; color: var(--text-strong); line-height: 1.35; }
-        .project-role { font-size: 0.74rem; font-weight: 700; color: var(--neon-cyan); background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.3); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-        .project-summary { font-size: 0.88rem; color: var(--text-main); line-height: 1.6; margin: 0; }
+        .project-card { background: rgba(9, 13, 26, 0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.11); border-radius: 16px; padding: 1.3rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; transition: var(--transition); }
+        .project-card:hover { border-color: rgba(255, 255, 255, 0.26); transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.14); }
+        .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+        .project-title { font-size: 1.05rem; font-weight: 800; color: #f8fafc; line-height: 1.35; }
+        .project-role { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; font-weight: 600; color: rgba(203, 213, 225, 0.68); white-space: nowrap; flex-shrink: 0; }
+        .project-meta-strip { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin-top: 0.45rem; font-size: 0.78rem; color: rgba(226, 232, 240, 0.82); }
+        .project-org { font-weight: 600; color: rgba(226, 232, 240, 0.88); }
+        .project-meta-dot { color: rgba(255, 255, 255, 0.26); }
+        .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 600; color: rgba(226, 232, 240, 0.86); }
+        .status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+        .status-live { color: #a7f3d0; }
+        .status-live::before { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.85); animation: pulse 2.2s infinite; }
+        .status-dev { color: rgba(226, 232, 240, 0.78); }
+        .status-dev::before { background: #38bdf8; box-shadow: 0 0 7px rgba(56, 189, 248, 0.7); }
+        .status-done { color: rgba(226, 232, 240, 0.78); }
+        .status-done::before { background: #a78bfa; }
+        .project-summary { font-size: 0.87rem; color: rgba(203, 213, 225, 0.88); line-height: 1.65; margin: 0; }
         .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .project-tag { font-size: 0.74rem; color: #e9d5ff; background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(168, 85, 247, 0.28); padding: 2px 8px; border-radius: 999px; }
-        .project-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.15rem; }
-        .project-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, rgba(168, 85, 247, 0.88), rgba(34, 211, 238, 0.78)); padding: 6px 13px; border-radius: 999px; text-decoration: none; transition: var(--transition); cursor: pointer; }
-        .project-link:hover { transform: translateY(-1px); filter: brightness(1.1); box-shadow: 0 6px 16px rgba(34, 211, 238, 0.3); }
-        .project-link-ghost { background: rgba(15, 23, 42, 0.72); color: #e0f2fe; border: 1px solid rgba(34, 211, 238, 0.38); }
-        .project-link-ghost:hover { background: rgba(34, 211, 238, 0.18); border-color: var(--neon-cyan); }
+        .project-tag { font-size: 0.73rem; font-weight: 500; color: rgba(203, 213, 225, 0.85); background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.1); padding: 2px 9px; border-radius: 6px; }
+        .project-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.2rem; }
+        .project-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.79rem; font-weight: 700; color: #f8fafc; background: rgba(34, 211, 238, 0.18); border: 1px solid rgba(34, 211, 238, 0.44); padding: 5px 13px; border-radius: 999px; text-decoration: none; transition: var(--transition); cursor: pointer; }
+        .project-link:hover { transform: translateY(-1px); background: rgba(34, 211, 238, 0.3); border-color: var(--neon-cyan); color: #fff; box-shadow: 0 6px 16px rgba(34, 211, 238, 0.22); }
+        .project-link-ghost { background: rgba(255, 255, 255, 0.05); color: rgba(226, 232, 240, 0.9); border: 1px solid rgba(255, 255, 255, 0.16); }
+        .project-link-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.34); color: #fff; box-shadow: none; }
 
         .maker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
         @media (max-width: 720px) { .maker-grid { grid-template-columns: 1fr; } }
         .maker-card { margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; padding: 1.25rem; }
-        .maker-cover { width: 100%; height: 185px; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow-sm); cursor: zoom-in; border: 1px solid rgba(255, 255, 255, 0.14); transition: transform 0.35s ease, border-color 0.3s ease; }
+        .maker-cover { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow-sm); cursor: zoom-in; border: 1px solid rgba(255, 255, 255, 0.14); transition: transform 0.35s ease, border-color 0.3s ease; }
         .maker-cover:hover { transform: scale(1.02); border-color: rgba(34, 211, 238, 0.5); }
 
         /* 精神角落 · 黑胶唱片机播放器 */
@@ -340,6 +355,28 @@
         .preview-stage { position: relative; background: #050814; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
         .preview-stage img { width: 100%; max-height: 68vh; object-fit: contain; display: block; border-radius: 0; box-shadow: none; transform: none; cursor: default; }
 
+        .resume-clickable { cursor: pointer; position: relative; }
+        .detail-hint { display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; color: rgba(165, 243, 252, 0.78); transition: var(--transition); white-space: nowrap; }
+        .resume-clickable:hover .detail-hint { color: #fff; transform: translateX(2px); }
+        .tl-card { padding: 0.9rem 1.05rem; border-radius: 14px; background: rgba(7, 11, 23, 0.46); border: 1px solid rgba(255,255,255,0.08); transition: var(--transition); }
+        .tl-card:hover { border-color: rgba(34, 211, 238, 0.42); background: rgba(12, 20, 40, 0.68); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.34); }
+        .tl-short { margin: 0.45rem 0 0; color: var(--text-main); font-size: 0.88rem; line-height: 1.62; }
+        .tl-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.65rem; }
+
+        .detail-modal-card { position: relative; background: linear-gradient(155deg, rgba(14, 22, 44, 0.96), rgba(7, 11, 24, 0.96)); border: 1px solid rgba(34, 211, 238, 0.36); border-radius: 22px; padding: 1.6rem 1.75rem 1.5rem; width: min(680px, 92vw); max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; box-shadow: 0 28px 72px rgba(0,0,0,0.8), 0 0 42px rgba(34, 211, 238, 0.16), inset 0 1px 0 rgba(255,255,255,0.22); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+        .detail-modal-card::before { content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.85), rgba(168, 85, 247, 0.85), transparent); pointer-events: none; }
+        .detail-eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.8px; color: var(--neon-cyan); text-transform: uppercase; }
+        .detail-title { font-size: 1.28rem; font-weight: 900; color: #f8fafc; line-height: 1.35; margin: 0.25rem 0 0; padding-right: 2.2rem; }
+        .detail-meta-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+        .detail-lead { font-size: 0.92rem; color: #e2e8f0; line-height: 1.7; margin: 0; padding: 0.75rem 0.95rem; border-radius: 12px; background: rgba(34, 211, 238, 0.08); border-left: 3px solid var(--neon-cyan); }
+        .detail-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+        .detail-list li { position: relative; padding-left: 1.15rem; font-size: 0.9rem; color: var(--text-main); line-height: 1.72; }
+        .detail-list li::before { content: ""; position: absolute; left: 0; top: 0.62rem; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); box-shadow: 0 0 8px rgba(34, 211, 238, 0.75); }
+        .detail-list strong { color: #f8fafc; }
+        .detail-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; padding-top: 0.85rem; border-top: 1px solid rgba(255,255,255,0.09); }
+        .detail-actions-left { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+        @media (max-width: 600px) { .detail-modal-card { padding: 1.3rem 1.2rem; } .detail-title { font-size: 1.12rem; } }
+
         .award-list { display: flex; flex-direction: column; gap: 0.85rem; }
         .award-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem; border-radius: 14px; background: rgba(7, 11, 23, 0.52); border: 1px solid rgba(255,255,255,0.09); transition: var(--transition); flex-wrap: wrap; }
         .award-row:hover { border-color: rgba(34, 211, 238, 0.38); background: rgba(12, 18, 36, 0.68); }
@@ -385,11 +422,44 @@
         .inline-poster img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; pointer-events: none; }
         .inline-poster:hover img { transform: scale(1.08); }
 
-        .poker-gallery-container { position: relative; width: 100%; height: 500px; margin: 1.5rem 0; display: flex; justify-content: center; align-items: center; cursor: pointer; perspective: 1000px; background: radial-gradient(circle at 50% 55%, rgba(168, 85, 247, 0.14), rgba(34, 211, 238, 0.05) 45%, transparent 72%); border-radius: var(--radius-md); }
-        .poker-card { position: absolute; width: 280px; height: 400px; border: 2px solid rgba(255,255,255,0.18); border-radius: 18px; background-color: var(--surface-solid); transform-origin: bottom center; overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,0.55); user-select: none; -webkit-user-select: none; will-change: transform; transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s; }
+        .poker-gallery-container { position: relative; width: 100%; height: 480px; margin: 0.5rem 0 4.5rem; display: flex; justify-content: center; align-items: center; cursor: pointer; perspective: 1000px; background: transparent; border: none; overflow: visible; z-index: 1; }
+        .poker-card { position: absolute; width: 265px; height: 380px; border: 2px solid rgba(255,255,255,0.2); border-radius: 18px; background-color: var(--surface-solid); transform-origin: bottom center; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.58); user-select: none; -webkit-user-select: none; will-change: transform; transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s; }
         .poker-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
         .poker-gallery-container:hover .poker-card.active-card { box-shadow: 0 16px 46px rgba(168, 85, 247, 0.45), 0 0 22px rgba(34, 211, 238, 0.25); border-color: var(--neon-cyan); }
-        @media (max-width: 768px) { .poker-card { width: 145px; height: 210px; border-radius: 12px;} .poker-gallery-container { height: 320px; } }
+        @media (max-width: 1024px) { .poker-card { width: 215px; height: 310px; } .poker-gallery-container { height: 400px; margin-bottom: 3.6rem; } }
+        @media (max-width: 768px) { .poker-card { width: 145px; height: 210px; border-radius: 12px; } .poker-gallery-container { height: 290px; margin-bottom: 2.8rem; } }
+
+        /* 光影切片 · 扑克牌相册 + 全屏看图灯箱 */
+        .photo-intro-card { padding: 1.15rem 1.45rem; margin-bottom: 1.25rem; }
+        .photo-intro { color: var(--text-main); font-size: 0.96rem; line-height: 1.8; margin: 0; border-left: 3px solid var(--neon-cyan); padding-left: 0.95rem; }
+
+        .poker-dock { position: relative; z-index: 30; display: flex; align-items: center; justify-content: center; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .poker-dock-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; background: rgba(7, 11, 23, 0.6); border: 1px solid rgba(255, 255, 255, 0.14); transition: var(--transition); cursor: pointer; }
+        .poker-dock-btn:hover { color: #fff; border-color: var(--neon-cyan); background: rgba(34, 211, 238, 0.16); transform: translateY(-1px); }
+        .poker-dock-primary { background: linear-gradient(135deg, rgba(168, 85, 247, 0.85), rgba(34, 211, 238, 0.8)); border-color: transparent; color: #fff; }
+        .poker-dock-primary:hover { filter: brightness(1.1); color: #fff; }
+        .poker-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; font-weight: 800; color: var(--neon-cyan); padding: 5px 12px; border-radius: 999px; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.26); min-width: 74px; text-align: center; }
+
+        .photo-lightbox { position: fixed; inset: 0; z-index: 100002; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; background: rgba(4, 7, 16, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.28s ease, visibility 0.28s ease; }
+        .photo-lightbox.show { opacity: 1; visibility: visible; pointer-events: auto; }
+        .plb-ambient { position: absolute; inset: -12%; background-position: center; background-size: cover; filter: blur(60px) saturate(140%); opacity: 0.24; pointer-events: none; transition: background-image 0.4s ease; }
+        .plb-top { position: relative; z-index: 2; width: 100%; max-width: 1120px; display: flex; align-items: center; justify-content: space-between; }
+        .plb-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; font-weight: 800; letter-spacing: 1.4px; color: #e0f2fe; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(34, 211, 238, 0.35); padding: 5px 13px; border-radius: 999px; }
+        .plb-close { width: 40px; height: 40px; border-radius: 50%; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.22); color: #fff; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+        .plb-close:hover { background: rgba(244, 63, 94, 0.35); border-color: #fb7185; transform: rotate(90deg); }
+        .plb-stage { position: relative; z-index: 2; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0.75rem 3.2rem; }
+        .plb-stage img { max-width: 100%; max-height: 72vh; object-fit: contain; border-radius: 12px; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.14); user-select: none; }
+        .plb-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(15, 23, 42, 0.76); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); z-index: 3; }
+        .plb-arrow:hover { background: rgba(34, 211, 238, 0.24); border-color: var(--neon-cyan); color: #fff; }
+        .plb-prev { left: 0.4rem; }
+        .plb-next { right: 0.4rem; }
+        .plb-thumbs { position: relative; z-index: 2; display: flex; gap: 8px; max-width: min(920px, 94vw); overflow-x: auto; padding: 6px 10px; border-radius: 14px; background: rgba(7, 11, 23, 0.72); border: 1px solid rgba(255, 255, 255, 0.12); scrollbar-width: none; }
+        .plb-thumbs::-webkit-scrollbar { display: none; }
+        .plb-thumb { flex: 0 0 54px; height: 38px; border-radius: 7px; overflow: hidden; opacity: 0.5; border: 2px solid transparent; cursor: pointer; transition: var(--transition); padding: 0; background: #0b1120; }
+        .plb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .plb-thumb:hover { opacity: 0.85; }
+        .plb-thumb.active { opacity: 1; border-color: var(--neon-cyan); box-shadow: 0 0 12px rgba(34, 211, 238, 0.45); transform: translateY(-2px); }
+        @media (max-width: 640px) { .plb-stage { padding: 0.5rem 0; } .plb-arrow { width: 36px; height: 36px; font-size: 1.25rem; } }
 
         /* 全息玻璃跃迁转场遮罩 */
         .loading-overlay { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; height: 100vh; background: radial-gradient(circle at 50% 44%, rgba(36, 20, 74, 0.92), rgba(6, 9, 22, 0.97) 68%); backdrop-filter: blur(28px) saturate(160%); -webkit-backdrop-filter: blur(28px) saturate(160%); z-index: 100000000; opacity: 1; transform: scale(1); transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.5s; overflow: hidden; }
@@ -541,6 +611,10 @@
                         <button class="btn btn-primary" onclick="navTo('resume')" style="padding: 0.5rem; flex: 1; font-size: 0.85rem;">关于我</button>
                         <button class="btn btn-outline" onclick="openWechat()" style="padding: 0.5rem; flex: 1; font-size: 0.85rem;">联系我</button>
                     </div>
+                    <a href="https://xhslink.com/o/2p1pldGHI20" target="_blank" rel="noopener" class="xhs-link-btn">
+                        <span>📕 小红书 · 芯火小浪</span>
+                        <span class="xhs-link-sub">AI 视觉作品 ↗</span>
+                    </a>
                 </div>
                 <div class="sidebar-card scroll-reveal">
                     <h3>📊 站点统计</h3>
@@ -568,11 +642,16 @@
 
     <main id="view-photo" class="view">
         <div class="container content-wrap">
-            <h2 class="section-title">摄影作品</h2>
-            <div class="card">
-                <p style="color: var(--text-main); font-size:1rem; margin-bottom:1rem; line-height: 1.8;">时间像沙漏，我们眼睁睁看着珍贵的瞬间——母亲眼角的笑纹、清晨穿过树叶的丁达尔效应、老街尽头渐渐模糊的背影——如沙子般从指缝溜走。</p>
-                <h3 style="font-size: 1.2rem; color: var(--neon-cyan); margin-top: 2rem; margin-bottom: 0.5rem; text-align: center;">📷 光影相册 (点击卡牌翻阅)</h3>
-                <div class="poker-gallery-container" id="photo-poker-container" onclick="photoPoker.move()" title="点击翻牌"></div>
+            <h2 class="section-title">🎞️ 光影切片 · 摄影作品</h2>
+            <div class="card photo-intro-card">
+                <p class="photo-intro">时间像沙漏，我们眼睁睁看着珍贵的瞬间——母亲眼角的笑纹、清晨穿过树叶的丁达尔效应、老街尽头渐渐模糊的背影——如沙子般从指缝溜走。</p>
+            </div>
+            <div class="poker-gallery-container" id="photo-poker-container" onclick="photoPoker.next()" title="点击翻下一张"></div>
+            <div class="poker-dock">
+                <button class="poker-dock-btn" onclick="photoPoker.prev()">← 上一张</button>
+                <span class="poker-counter" id="poker-counter">01 / 14</span>
+                <button class="poker-dock-btn" onclick="photoPoker.next()">下一张 →</button>
+                <button class="poker-dock-btn poker-dock-primary" onclick="photoGallery.open(photoPoker.currentIndex())">🔍 查看完整原图</button>
             </div>
         </div>
     </main>
@@ -626,7 +705,7 @@
 
                 <div class="card maker-card">
                     <div style="display:flex; flex-direction:column; gap:0.85rem;">
-                        <img src="奶龙危机.png" alt="奶龙危机" loading="lazy" onclick="zoom(this.getAttribute('src'))" title="点击查看大图" class="maker-cover">
+                        <img src="项目预览/奶龙危机.webp" alt="飞机大战《奶龙危机》" loading="lazy" onclick="zoom(this.getAttribute('src'))" title="点击查看大图" class="maker-cover">
                         <div>
                             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
                                 <h3 style="color: var(--primary); font-size: 1.12rem; margin: 0;">🚀 飞机大战《奶龙危机》</h3>
@@ -768,6 +847,36 @@
             </div>
         </div>
     </div>
+    <div id="resume-detail-modal" class="lightbox" onclick="closeResumeDetail()">
+        <div class="detail-modal-card" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeResumeDetail()" aria-label="关闭">✕</button>
+            <div>
+                <div class="detail-eyebrow" id="detail-eyebrow">DETAIL</div>
+                <h3 class="detail-title" id="detail-title"></h3>
+            </div>
+            <div class="detail-meta-row" id="detail-meta"></div>
+            <p class="detail-lead" id="detail-lead"></p>
+            <ul class="detail-list" id="detail-list"></ul>
+            <div class="project-tags" id="detail-tags"></div>
+            <div class="detail-actions">
+                <div class="detail-actions-left" id="detail-links"></div>
+                <button class="project-link project-link-ghost" onclick="closeResumeDetail()">关闭详情</button>
+            </div>
+        </div>
+    </div>
+    <div id="photo-lightbox" class="photo-lightbox" onclick="photoGallery.close()">
+        <div class="plb-ambient" id="plb-ambient"></div>
+        <div class="plb-top" onclick="event.stopPropagation()">
+            <span class="plb-badge" id="plb-badge">🎞️ NO.01 / 14</span>
+            <button class="plb-close" onclick="photoGallery.close()" aria-label="关闭大图">✕</button>
+        </div>
+        <div class="plb-stage" id="plb-stage" onclick="event.stopPropagation()">
+            <button class="plb-arrow plb-prev" onclick="photoGallery.step(-1)" aria-label="上一张">‹</button>
+            <img id="plb-img" src="" alt="摄影作品原图">
+            <button class="plb-arrow plb-next" onclick="photoGallery.step(1)" aria-label="下一张">›</button>
+        </div>
+        <div class="plb-thumbs" id="plb-thumbs" onclick="event.stopPropagation()"></div>
+    </div>
 
     <div id="float-cover-stage" class="float-cover-stage" aria-hidden="true">
         <div class="float-glass-card" id="float-glass-card">
@@ -808,49 +917,175 @@
             kpis: [
                 { num: "TOP 1%", label: "GPA 3.6/5 · 机器人工程" },
                 { num: "国赛一等奖", label: "第19届 RST 机器人仿真" },
-                { num: "3 个实战项目", label: "智标 · 填报智能体 · SOC" },
+                { num: "3 个企业实战", label: "浙江一鸣食品 · 1 已上线 / 2 开发中" },
                 { num: "5000h 数据", label: "世界模型视频采集统筹" }
             ],
-            skillsTags: ["⚡ Vibe Coding", "🎯 Prompt 工程", "🎨 AI 产品 & UI", "🤖 AI 智能体工作流", "📊 Quick BI / MATLAB", "🧠 MaxKB / 阿里云百炼"],
+            skillsTags: ["⚡ Vibe Coding", "🎨 AI 产品 & UI", "🤖 智能体工作台", "🎬 AI 短剧 (Image 2 / Seedance 2)"],
             projects: [
                 {
+                    title: "🏭 SOC 供应链质量协同系统",
+                    role: "软件开发实习 · 2026.07-08",
+                    org: "🏢 浙江一鸣食品有限公司",
+                    status: { text: "已上线投产 · 员工在用", cls: "status-live" },
+                    summary: "企业内部「小程序填报 + 网页端审核」质量协同系统，负责需求拆解、UI 与初版核心闭环搭建，现已正式上线并由公司员工日常使用。",
+                    tags: ["小程序 + Web", "企业已上线", "质量协同闭环"],
+                    details: [
+                        "<strong>真实企业落地投产</strong>：面向浙江一鸣食品有限公司内部生产质量协同场景，系统（小程序端填报 + 网页端审核）目前<strong>已正式上线并投入企业员工日常使用</strong>。",
+                        "<strong>需求拆解与流程梳理</strong>：围绕供应链与车间质量管理痛点，与指导老师对接梳理角色权限与业务流，将口头需求转化为资料汇总、在线评审、异常标注、整改通知与进度跟踪模块。",
+                        "<strong>AI 辅助初版闭环开发</strong>：借助 AI 编程工具快速搭建登录认证、移动端小程序填报界面与网页端审核后台核心框架，打通前期可运行业务闭环。",
+                        "<strong>平滑工程交接</strong>：完成真实业务场景下的交互验证与多轮迭代后，向企业专业研发团队顺利移交可运行的初版系统，支撑后续工程化上线。"
+                    ]
+                },
+                {
                     title: "🤖 产线智填 · AI 填表智能体",
-                    role: "独立全栈 · 2026.12",
-                    summary: "面向乳品产线打造的 Schema 驱动动态表单与四合一 AI 智能体（语音填表、HMI 拍屏识图、跨表自然语言问数、日报推送），覆盖 8 张合规表单、罐号 8 步秒级全链路追溯与三权分立电子签核，已部署公网并接入企业微信。",
-                    tags: ["Schema 动态表单", "四合一 AI 智能体", "8 步全链路追溯", "企微 / Docker 上线"],
+                    role: "独立全栈 · 2026.12 - 至今",
+                    org: "🏢 浙江一鸣食品有限公司",
+                    status: { text: "持续迭代开发中", cls: "status-dev" },
+                    summary: "面向乳品产线的 Schema 动态表单 + 四合一 AI 智能体，支持 8 步全链路追溯与电子签核，持续开发中（可在线体验 Demo）。",
+                    tags: ["Schema 动态表单", "四合一 AI 智能体", "8 步全链路追溯", "企微 / Docker"],
                     link: { text: "🔗 在线体验", url: "https://aiform.tianmu19921001.cn/" },
                     previews: [
                         { label: "工作台与活跃罐区", src: "项目预览/产线智填_工作台.webp?v=2" },
                         { label: "8 步全链路批次追溯", src: "项目预览/产线智填_批次追溯.webp?v=2" }
+                    ],
+                    details: [
+                        "<strong>项目背景与当前状态</strong>：围绕浙江一鸣食品有限公司乳品产线合规台账场景持续迭代开发中，目前已部署公网演示环境并接入企业微信验证。",
+                        "<strong>Schema 驱动动态表单引擎</strong>：统一覆盖 8 张乳品产线合规台账，支持现场移动端快速录入与自动合规校验。",
+                        "<strong>四合一 AI 智能体闭环</strong>：集成语音填表、HMI 拍屏识图自动填单、跨表自然语言问数与自动日报推送。",
+                        "<strong>罐号 8 步秒级全链路追溯</strong>：打通原奶收货、配料、灌装、留样到出厂全环节，并落地三权分立电子签核（展示截图已对员工姓名与厂区敏感数据做脱敏处理）。"
                     ]
                 },
                 {
                     title: "📊 智标决策工作台",
-                    role: "独立全栈 · 2026.11-12",
-                    summary: "面向乳品企业高管的 Web 决策平台，集成决策总览、三标比对矩阵、8 滑块成本沙盘与 DeepSeek 双兜底 AI 副驾驶。",
+                    role: "独立全栈 · 2026.11 - 至今",
+                    org: "🏢 浙江一鸣食品有限公司",
+                    status: { text: "持续迭代开发中", cls: "status-dev" },
+                    summary: "面向乳品企业管理层的 Web 标准决策平台，集成三标比对矩阵、8 滑块成本沙盘与 DeepSeek 双兜底 AI 副驾驶，持续开发中。",
                     tags: ["Antigravity", "DeepSeek", "Vercel 部署"],
                     link: { text: "🔗 在线体验", url: "https://smart-standard-workbench.vercel.app/" },
                     previews: [
                         { label: "决策工作台总览", src: "项目预览/智标决策工作台.webp" }
+                    ],
+                    details: [
+                        "<strong>项目背景与当前状态</strong>：结合浙江一鸣食品有限公司乳品标准比对与高管汇报决策场景持续迭代开发中，已通过 Vercel 部署免登录演示版本供外部体验。",
+                        "<strong>全流程重构与 4 大核心模块</strong>：使用 Antigravity 诊断并重构旧方案，搭建「决策总览、三标比对矩阵、8 滑块成本测算沙盘、AI 决策副驾驶」。",
+                        "<strong>双兜底 AI 决策引擎</strong>：接入 DeepSeek 与本地规则双兜底引擎，支持 4 步工具链透明追踪与汇报简报一键导出。",
+                        "<strong>规范化脱敏演示</strong>：公网版本采用通用乳品行业脱敏指标与 3 套场景数据，兼顾高管级视觉呈现与企业数据边界。"
                     ]
                 },
                 {
-                    title: "🏭 SOC 供应链质量协同系统",
-                    role: "软件开发实习 · 2026.07-08",
-                    summary: "企业内部「小程序填报 + 网页端审核」质量协同工具，独立完成需求拆解、UI 及核心闭环初版并顺利工程交接。",
-                    tags: ["小程序 + Web", "AI 辅助开发", "业务闭环"]
+                    title: "🎬 元一短剧训练营 · AI 漫剧短片",
+                    role: "全流程独立制作 · 2026.11",
+                    status: { text: "5 集连载已交付", cls: "status-done" },
+                    summary: "3 天独立交付 5 集 × 1 分钟 AI 漫剧成片，跑通剧本分镜、资产生成、视频运镜到剪辑全链路。",
+                    tags: ["WorkBuddy", "Image 2", "Seedance 2", "剪辑合成"],
+                    details: [
+                        "<strong>3 天极限交付 5 集连载</strong>：单人完成 5 集、每集约 1 分钟的完整 AI 漫剧成片输出，兼顾叙事节奏与视听统一。",
+                        "<strong>剧本与镜头语言拆解</strong>：使用 WorkBuddy 完成分集剧本拆解、逐镜分镜设计与景别运镜规划。",
+                        "<strong>跨镜头角色场景一致性</strong>：基于 Image 2 生成统一风格的人物与场景基准资产，保证同集画风不漂移。",
+                        "<strong>动态视频生成与后期成片</strong>：结合 Seedance 2 完成动态镜头与运镜生成，独立完成剪辑、节奏卡点与成片合成。"
+                    ]
                 }
             ],
             awards: [
-                { title: "🥇 第19届先进机器人及仿真技术大赛（RST）", note: "队长 · 水中机器鱼障碍竞速，迭代路径控制将完赛时间从 30s 压缩至 15s", badge: "国赛 / 省赛一等奖", tone: "award-gold" },
-                { title: "🥈 浪尖儿杭州线下虾客松", note: "1 小时极限协作交付自动化工作流「一键契合」", badge: "全场第二名", tone: "award-cyan" },
-                { title: "📐 全国大学生数学建模 & 统计建模竞赛", note: "论文手 · 72 小时主导完成 25 页学术论文（0 格式错误）", badge: "校二等奖 · 国赛参与", tone: "award-purple" },
-                { title: "⚙️ 机械设计创新 / 经济案例 / 省足球机器人", note: "AI 辅助指标解析提效 50%，覆盖方案设计与汇报答辩", badge: "校二 · 校三 · 省参与", tone: "award-purple" }
+                {
+                    title: "🥇 第19届先进机器人及仿真技术大赛（RST）",
+                    note: "队长 · 水中机器鱼障碍竞速，完赛时间 30s → 15s",
+                    badge: "国赛 / 省赛一等奖",
+                    tone: "award-gold",
+                    meta: "2026.09 - 2026.11 · 队长（算法调试）",
+                    details: [
+                        "<strong>国赛一等奖 + 省赛一等奖</strong>：担任队长带队出战水中机器鱼仿真组障碍竞速赛，负责核心控制算法调试。",
+                        "<strong>AI 辅助迭代调参</strong>：通过持续向 AI 精准描述仿真失败现象与运动轨迹，反复优化控制参数与避障路径策略。",
+                        "<strong>性能翻倍突破</strong>：将单次赛道完赛时间从 30 秒压缩至 15 秒，并显著改善鱼体转向稳定性与过弯表现。"
+                    ],
+                    tags: ["国赛一等奖", "省赛一等奖", "控制算法", "AI 辅助调参"]
+                },
+                {
+                    title: "🥈 浪尖儿杭州线下虾客松",
+                    note: "1 小时极限协作交付自动化工作流「一键契合」",
+                    badge: "全场第二名",
+                    tone: "award-cyan",
+                    meta: "2026.04.11 · 核心成员",
+                    details: [
+                        "<strong>1 小时极限共创</strong>：在杭州线下黑客松高压赛程内，与团队快速拆解痛点并搭建自动化工作流「一键契合」。",
+                        "<strong>现场路演斩获亚军</strong>：凭借清晰的产品逻辑与可运行演示效果，最终赢得全场第二名。",
+                        "<strong>产业与高校链接</strong>：活动期间深度交流并链接到浙江大学及杭州一线科技创业导师。"
+                    ],
+                    tags: ["黑客松亚军", "自动化工作流", "1 小时极限交付"]
+                },
+                {
+                    title: "📐 全国大学生数学建模 & 统计建模竞赛",
+                    note: "论文手 · 12h 泛读 40+ 文献 · 72h 完稿 25 页论文",
+                    badge: "校二等奖 × 2 · 国赛参与",
+                    tone: "award-purple",
+                    meta: "2026.03 - 至今 · 论文手 / 建模分析",
+                    details: [
+                        "<strong>多赛项稳定获奖</strong>：获全国大学生数学建模竞赛校赛二等奖（A类）与国赛参与奖、大学生统计建模校赛二等奖（B类）。",
+                        "<strong>极速文献调研</strong>：赛题发布后 12 小时内通过知网与 Google Scholar 检索泛读 40+ 篇中英文文献，提炼层次分析法、机器学习等 3 种核心算法方案。",
+                        "<strong>高质量学术排版</strong>：72 小时极限赛程内主导完成 25 页（约 1.5 万字）论文撰写与公式排版，实现 0 格式错误提交。",
+                        "<strong>个人 MATLAB 建模沉淀</strong>：独立完成《基于多元线性与逐步回归分析的家庭耗电量影响因素研究》，熟练运用 `regress` / `stepwisefit` 与三维散点图可视化。"
+                    ],
+                    tags: ["数学建模", "统计建模", "MATLAB", "学术排版"]
+                },
+                {
+                    title: "⚙️ 经济案例管理 / 机械设计创新 / 省足球机器人",
+                    note: "AI 辅助提效 50%，覆盖文本方案、数据解析与答辩",
+                    badge: "校二 · 校三 · 省参与",
+                    tone: "award-purple",
+                    meta: "2025.12 - 2026.11 · 核心队员 / 文本制作",
+                    details: [
+                        "<strong>机械设计创新大赛（校二等奖 · A类）</strong>：大二上担任核心文本与方案设计制作，统筹技术说明与成果呈现。",
+                        "<strong>经济案例管理大赛（校三等奖 · A类）</strong>：48 小时内引入 AI 大模型辅助提炼核心经济学指标，提效 50%，输出 10+ 页高质量汇报 PPT 并完成线上答辩。",
+                        "<strong>浙江省足球机器人竞赛（省级参与奖 · A类）</strong>：大一下作为队员参赛，积累机器人仿真与团队协同实战经验。"
+                    ],
+                    tags: ["机械设计创新", "经济案例分析", "机器人竞赛", "AI 提效 50%"]
+                }
             ],
             practices: [
-                { title: "🌐 AI“世界模型”训练集数据统筹", meta: "项目负责人 | 2026.05 - 至今", desc: ["主导 5000 小时视频训练数据供应链，招募并管理 50+/200+ 人采集团队，推进 SOP 培训与交付结算。"] },
-                { title: "🔬 浙江水未来 AI 实验室 & 校机器人协会", meta: "产品/UI 成员 · 核心干事 | 2025.09 - 至今", desc: ["用 Vibe Coding 交付 4+ 份交互网页、MaxKB 智能体与校园卡通食堂设计；统筹 50+ 人次机器人技术培训。"] },
-                { title: "🤝 校园大使与社群运营", meta: "新东方国际教育 / 美团 AI Coding 学习社 | 2026.04 - 至今", desc: ["搭建 120+ 人校内高活裂变社群，负责校企联合活动与招聘宣发落地。"] }
+                {
+                    title: "🔬 浙江水未来 AI 实验室 & 校机器人协会",
+                    meta: "产品/UI · 核心成员 | 2025.09 - 至今",
+                    short: "创意发起并统筹《水滴寻物》校园失物招领平台（200+ 测试账号验证）；交付 4+ 交互网页、MaxKB 智能体并统筹 50+ 人次培训。",
+                    tags: ["水滴寻物发起统筹", "产品 & UI", "MaxKB 智能体", "机器人协会"],
+                    link: { text: "🔗 试用《水滴寻物》", url: "https://shiwuzhaoling.iwant.beauty/" },
+                    details: [
+                        "<strong>💧 《水滴寻物 · 校园失物招领平台》（创意发起人 & 项目统筹 / 产品与 UI 设计）</strong>：由本人提出产品创意并独立撰写策划书，跨角色统筹实验室产品组推进开发（非个人独立编码），深度参与 UI 设计；打通「学生—保安处—运维」三端闭环，落地「隐藏特征核验 + 60 秒 6 位口头动态码」、证件自动打码及大字无障碍模式，已完成 200+ 测试账号全流程演示验证。",
+                        "<strong>AI 实验室多维产出</strong>：运用 Vibe Coding / Google AI Studio 独立交付简约交互网页 4+ 份；参与设计对接学校官网小程序的校园卡通食堂产品；基于 MaxKB 搭建知识库、智能体与工作流。",
+                        "<strong>校机器人协会技术统筹</strong>：深度参与并统筹协会技术交流培训与拼装小机器人活动，累计覆盖 50+ 人次，借助 AI 提炼沉淀电子电路与机器人底层控制技术文档。"
+                    ]
+                },
+                {
+                    title: "🌐 AI“世界模型”底层训练数据集统筹",
+                    meta: "项目负责人 · 数据运营统筹 | 2026.05 - 至今",
+                    short: "从 0 到 1 搭建 5000 小时视频数据采集与交付工作流，招募并管理 50+/200+ 人采集团队。",
+                    tags: ["5000h 视频数据", "数据供应链", "团队统筹", "SOP 培训"],
+                    details: [
+                        "<strong>主导海量训练数据盘子</strong>：针对前沿“世界模型”底座高达 5000 小时的视频训练数据需求，从 0 到 1 搭建采集、质检与交付工作流，保障预训练模型“数据供应链”。",
+                        "<strong>垂直渠道建联与团队运营</strong>：通过 Boss 直聘、浪尖社区等渠道定向招募并管理 50+/200+ 人采集团队，全程负责排班调度、SOP 培训与交付结算推进。"
+                    ]
+                },
+                {
+                    title: "📊 国际人 AI 大数据实训营 & APP 实战训练营",
+                    meta: "核心成员 | 2025.12 - 至今",
+                    short: "阿里云百炼智能体 + Quick BI 全国就业率可视化；Trae 独立开发多款网页小游戏与交互动效（AI 作品最高播放 3600+）。",
+                    tags: ["阿里云百炼", "Quick BI", "Trae 编程", "AI 漫剧视频"],
+                    details: [
+                        "<strong>国际人 AI 大数据新势力实训营（2025.12 - 至今）</strong>：基于阿里云百炼平台从 0 到 1 构建业务场景智能体应用；使用 Quick BI 对全国多地海量就业率数据进行清洗、多维分析与可视化展现，并持续优化 Prompt 提升自动化内容生产准确率。",
+                        "<strong>APP 实战训练营（2026.02 - 至今）</strong>：运用 Trae 独立完成 Web 网页小游戏（飞机大战、刀剑大战）与复杂交互动效（手势识别切水果、圣诞树粒子特效），并搭建 AI 智慧荐书图书馆系统雏形。",
+                        "<strong>AI 内容创作验证</strong>：结合 Gemini / Sora 制作 AI 漫画与视频内容，单条作品最高播放量达 3600+、最高点赞 360+。"
+                    ]
+                },
+                {
+                    title: "🤝 校园大使与社群运营",
+                    meta: "新东方国际教育 / 美团 AI Coding 学习社 | 2026.04 - 至今",
+                    short: "搭建 120+ 人校内高活裂变社群，担任校企联合活动与招聘宣发核心负责人。",
+                    tags: ["120+ 裂变社群", "校企合作", "活动策划"],
+                    details: [
+                        "<strong>高活校园社群搭建</strong>：同时担任新东方国际教育校园大使与美团 AI Coding 学习社社干，完成 120+ / 130+ 人校内裂变社群冷启动与日常运营。",
+                        "<strong>校企活动统筹落地</strong>：作为学校与企业的对接桥梁，负责联合技术活动策划与校招宣发落地，实现多例有效课程咨询转化。"
+                    ]
+                }
             ],
             certs: [
                 { n: "阿里云 Clouder: 利用大模型提升内容生产力 (2025.11)", i: "证书1.jpg?v=2" },
@@ -946,9 +1181,10 @@
                     <div style="display: flex; flex-wrap: wrap; margin-bottom: 1rem;">
                         ${resumeData.skillsTags.map(t=>`<span class="badge">${t}</span>`).join('')}
                     </div>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-primary" onclick="openWechat()" style="flex:1">💬 添加微信</button>
-                        <button class="btn btn-outline" onclick="copyEmail()" style="flex:1">✉️ 复制邮箱</button>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="openWechat()" style="flex:1; min-width: 120px;">💬 添加微信</button>
+                        <button class="btn btn-outline" onclick="copyEmail()" style="flex:1; min-width: 120px;">✉️ 复制邮箱</button>
+                        <a href="https://xhslink.com/o/2p1pldGHI20" target="_blank" rel="noopener" class="btn btn-outline" style="flex:1; min-width: 140px; text-decoration:none;">📕 小红书作品集 ↗</a>
                     </div>
                 </div>
 
@@ -961,24 +1197,34 @@
 
                 <div class="tab-panel active" id="panel-0">
                     <div class="card">
-                        <h3 style="color:var(--neon-cyan); font-size:1.1rem; margin: 0 0 1.1rem;">🚀 核心项目与 Vibe Coding 作品</h3>
+                        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin: 0 0 1.1rem;">
+                            <h3 style="color:var(--neon-cyan); font-size:1.1rem; margin: 0;">🚀 核心项目与 AI 创作</h3>
+                            <span style="font-size:0.76rem; color:var(--text-muted);">点击任意卡片查看完整拆解 ↗</span>
+                        </div>
                         <div class="project-grid">
                             ${resumeData.projects.map((p, idx) => `
-                                <div class="project-card">
+                                <div class="project-card resume-clickable" onclick="openResumeDetail('project', ${idx})">
                                     <div>
                                         <div class="project-head">
                                             <div class="project-title">${p.title}</div>
                                             <span class="project-role">${p.role}</span>
                                         </div>
-                                        <p class="project-summary" style="margin-top:0.65rem;">${p.summary}</p>
+                                        ${(p.org || p.status) ? `<div class="project-meta-strip">
+                                            ${p.org ? `<span class="project-org">${p.org}</span>` : ''}
+                                            ${(p.org && p.status) ? `<span class="project-meta-dot">·</span>` : ''}
+                                            ${p.status ? `<span class="status-badge ${p.status.cls}">${p.status.text}</span>` : ''}
+                                        </div>` : ''}
+                                        <p class="project-summary" style="margin-top:0.6rem;">${p.summary}</p>
                                     </div>
                                     <div style="display:flex; flex-direction:column; gap:0.65rem;">
                                         <div class="project-tags">${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}</div>
-                                        ${(p.link || p.previews || p.internal) ? `<div class="project-actions">
-                                            ${p.link ? `<a class="project-link" href="${p.link.url}" target="_blank" rel="noopener">${p.link.text}</a>` : ''}
-                                            ${p.previews ? `<button class="project-link project-link-ghost" onclick="openProjectPreview(${idx})">🖼️ 界面预览</button>` : ''}
-                                            ${p.internal ? `<button class="project-link" onclick="navTo('${p.internal.view}')">${p.internal.text}</button>` : ''}
-                                        </div>` : ''}
+                                        <div class="project-actions" style="justify-content:space-between; align-items:center;">
+                                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                                ${p.link ? `<a class="project-link" href="${p.link.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${p.link.text}</a>` : ''}
+                                                ${p.previews ? `<button class="project-link project-link-ghost" onclick="event.stopPropagation(); openProjectPreview(${idx})">🖼️ 界面预览</button>` : ''}
+                                            </div>
+                                            <span class="detail-hint">查看详情 ↗</span>
+                                        </div>
                                     </div>
                                 </div>
                             `).join('')}
@@ -988,15 +1234,21 @@
 
                 <div class="tab-panel" id="panel-1">
                     <div class="card">
-                        <h3 style="color:var(--neon-cyan); font-size:1.1rem; margin: 0 0 1.1rem;">🏆 重点学科竞赛与荣誉</h3>
+                        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin: 0 0 1.1rem;">
+                            <h3 style="color:var(--neon-cyan); font-size:1.1rem; margin: 0;">🏆 重点学科竞赛与荣誉</h3>
+                            <span style="font-size:0.76rem; color:var(--text-muted);">点击条目查看竞赛复盘 ↗</span>
+                        </div>
                         <div class="award-list">
-                            ${resumeData.awards.map(a => `
-                                <div class="award-row">
+                            ${resumeData.awards.map((a, idx) => `
+                                <div class="award-row resume-clickable" onclick="openResumeDetail('award', ${idx})">
                                     <div class="award-main">
                                         <div class="award-title">${a.title}</div>
                                         <div class="award-note">${a.note}</div>
                                     </div>
-                                    <span class="award-pill ${a.tone}">${a.badge}</span>
+                                    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                                        <span class="award-pill ${a.tone}">${a.badge}</span>
+                                        <span class="detail-hint">详情 ↗</span>
+                                    </div>
                                 </div>
                             `).join('')}
                         </div>
@@ -1005,8 +1257,29 @@
 
                 <div class="tab-panel" id="panel-2">
                     <div class="card timeline" style="margin-bottom: 1.25rem;">
-                        <h3 style="color:var(--neon-cyan); font-size:1.1rem; margin: 0 0 1rem;">🌐 数据统筹 · 校内组织 · 校园大使</h3>
-                        ${resumeData.practices.map(it=>`<div class="tl-item"><div class="tl-dot"></div><div class="tl-header"><div class="tl-title">${it.title}</div><div class="tl-meta"><span>${it.meta}</span></div></div><div class="tl-body"><ul>${it.desc.map(d=>`<li>${d}</li>`).join('')}</ul>${it.media||''}</div></div>`).join('')}
+                        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin: 0 0 1rem;">
+                            <h3 style="color:var(--neon-cyan); font-size:1.1rem; margin: 0;">🌐 AI 实验室 · 数据统筹 · 实训与社群</h3>
+                            <span style="font-size:0.76rem; color:var(--text-muted);">点击条目展开完整经历 ↗</span>
+                        </div>
+                        ${resumeData.practices.map((it, idx) => `
+                            <div class="tl-item">
+                                <div class="tl-dot"></div>
+                                <div class="tl-card resume-clickable" onclick="openResumeDetail('practice', ${idx})">
+                                    <div class="tl-header" style="margin-bottom:0;">
+                                        <div class="tl-title">${it.title}</div>
+                                        <div class="tl-meta"><span>${it.meta}</span></div>
+                                    </div>
+                                    <p class="tl-short">${it.short}</p>
+                                    <div class="tl-foot">
+                                        <div class="project-tags">${(it.tags || []).map(t => `<span class="project-tag">${t}</span>`).join('')}</div>
+                                        <div style="display:flex; align-items:center; gap:0.6rem;">
+                                            ${it.link ? `<a class="project-link" href="${it.link.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${it.link.text}</a>` : ''}
+                                            <span class="detail-hint">查看详情 ↗</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
                     </div>
                 </div>
 
@@ -1048,11 +1321,66 @@
             $('project-preview-modal').classList.add('show');
         };
         window.closeProjectPreview = () => $('project-preview-modal').classList.remove('show');
+        window.openResumeDetail = function(type, idx) {
+            let eyebrow = 'DETAIL', title = '', metaHtml = '', lead = '', details = [], tags = [], linksHtml = '';
+            if (type === 'project') {
+                const p = resumeData.projects[idx]; if (!p) return;
+                eyebrow = 'PROJECT // 核心项目详情';
+                title = p.title;
+                metaHtml = `<span class="project-role">${p.role}</span>`
+                    + (p.org ? `<span class="project-meta-dot">·</span><span class="project-org">${p.org}</span>` : '')
+                    + (p.status ? `<span class="project-meta-dot">·</span><span class="status-badge ${p.status.cls}">${p.status.text}</span>` : '');
+                lead = p.summary;
+                details = p.details || [];
+                tags = p.tags || [];
+                if (p.link) linksHtml += `<a class="project-link" href="${p.link.url}" target="_blank" rel="noopener">${p.link.text}</a>`;
+                if (p.previews && p.previews.length) linksHtml += `<button class="project-link project-link-ghost" onclick="closeResumeDetail(); openProjectPreview(${idx})">🖼️ 界面预览</button>`;
+            } else if (type === 'award') {
+                const a = resumeData.awards[idx]; if (!a) return;
+                eyebrow = 'AWARD // 竞赛复盘';
+                title = a.title;
+                metaHtml = `<span class="award-pill ${a.tone}">${a.badge}</span>` + (a.meta ? `<span class="project-role">${a.meta}</span>` : '');
+                lead = a.note;
+                details = a.details || [];
+                tags = a.tags || [];
+            } else if (type === 'practice') {
+                const it = resumeData.practices[idx]; if (!it) return;
+                eyebrow = 'EXPERIENCE // 实践与统筹详情';
+                title = it.title;
+                metaHtml = `<span class="project-role">${it.meta}</span>`;
+                lead = it.short;
+                details = it.details || [];
+                tags = it.tags || [];
+                if (it.link) linksHtml += `<a class="project-link" href="${it.link.url}" target="_blank" rel="noopener">${it.link.text}</a>`;
+            }
+            $('detail-eyebrow').textContent = eyebrow;
+            $('detail-title').textContent = title;
+            $('detail-meta').innerHTML = metaHtml;
+            $('detail-lead').textContent = lead;
+            $('detail-list').innerHTML = details.map(d => `<li>${d}</li>`).join('');
+            $('detail-tags').innerHTML = tags.map(t => `<span class="project-tag">${t}</span>`).join('');
+            $('detail-links').innerHTML = linksHtml;
+            $('resume-detail-modal').classList.add('show');
+        };
+        window.closeResumeDetail = () => $('resume-detail-modal').classList.remove('show');
+        document.addEventListener('keydown', (e) => {
+            const plb = $('photo-lightbox');
+            if (plb && plb.classList.contains('show')) {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); photoGallery.step(-1); return; }
+                if (e.key === 'ArrowRight') { e.preventDefault(); photoGallery.step(1); return; }
+                if (e.key === 'Escape') { photoGallery.close(); return; }
+            }
+            if (e.key === 'Escape') {
+                ['resume-detail-modal', 'project-preview-modal', 'image-modal', 'wechat-modal', 'subscribe-modal'].forEach(id => {
+                    const el = $(id); if (el) el.classList.remove('show');
+                });
+            }
+        });
         window.openWechat = () => $('wechat-modal').classList.add('show');
         window.closeWechatModal = () => $('wechat-modal').classList.remove('show');
         window.openSubscribe = () => $('subscribe-modal').classList.add('show');
         window.closeSubscribeModal = () => $('subscribe-modal').classList.remove('show');
-        window.openGame = (folderName) => { if (window.vinylPlayer && window.vinylPlayer.pause) window.vinylPlayer.pause(); $('game-frame').src = encodeURI(folderName + '/index.html'); $('game-modal').classList.add('show'); }
+        window.openGame = (folderName) => { if (window.vinylPlayer && window.vinylPlayer.pause) window.vinylPlayer.pause(); $('game-frame').src = encodeURI(folderName + '/index.html') + '?v=2'; $('game-modal').classList.add('show'); }
         window.closeGame = () => { $('game-modal').classList.remove('show'); $('game-frame').src = ''; }
 
         let viewHistory = [{ id: 'home', scrollY: 0 }];
@@ -1298,39 +1626,128 @@
 
         function createPokerApp(containerId, imgArray) {
             return {
-                c: document.getElementById(containerId), srcs: imgArray, imgs: [], idx: 0, eles: [],
+                c: document.getElementById(containerId), srcs: imgArray, eles: [], frontIdx: 0, inited: false,
                 td: [ "rotate(-25deg) translateX(-100%) translateY(30px)", "rotate(-15deg) translateX(-60%) translateY(10px)", "rotate(-5deg) translateX(-20%) translateY(0px)", "rotate(5deg) translateX(20%) translateY(0px)", "rotate(15deg) translateX(60%) translateY(10px)", "rotate(25deg) translateX(100%) translateY(30px)" ],
                 init() {
-                    if(!this.c) return;
-                    // Keep the gallery lazy: large photography/comic assets load only when a card is shown.
-                    this.imgs = this.srcs.map(src => ({ src }));
+                    if (!this.c || this.inited) return;
+                    this.inited = true;
+                    const len = this.srcs.length;
                     let html = '';
-                    for(let i=0; i<6; i++) html += `<div class="poker-card"><img src="${this.srcs[i % this.srcs.length]}"></div>`;
+                    for (let slot = 0; slot < 6; slot++) {
+                        const imgIdx = (5 - slot) % len;
+                        html += `<div class="poker-card" data-idx="${imgIdx}"><img src="${this.srcs[imgIdx]}" loading="lazy" alt="光影切片 ${imgIdx + 1}"></div>`;
+                    }
                     this.c.innerHTML = html;
                     this.eles = [...this.c.querySelectorAll(".poker-card")];
-                    this.eles.forEach((obj, i) => { obj.n = i; obj.style.zIndex = i; obj.style.transform = this.td[i]; if(i===5) obj.classList.add('active-card'); });
-                    this.idx = 6 % this.imgs.length;
+                    this.eles.forEach((obj, i) => {
+                        obj.n = i; obj.style.zIndex = i; obj.style.transform = this.td[i];
+                        obj.classList.toggle('active-card', i === 5);
+                    });
+                    this.frontIdx = 0;
+                    this.updateCounter();
                 },
-                move() {
+                currentIndex() { return this.frontIdx; },
+                updateCounter() {
+                    const el = $('poker-counter');
+                    if (el) el.textContent = `${String(this.frontIdx + 1).padStart(2, '0')} / ${String(this.srcs.length).padStart(2, '0')}`;
+                },
+                next() {
                     if (!this.eles.length) return;
+                    const len = this.srcs.length;
+                    this.frontIdx = (this.frontIdx + 1) % len;
+                    const nextBackIdx = (this.frontIdx + 5) % len;
                     this.eles.forEach((ele) => {
                         let n = ele.n;
                         if (n + 1 >= this.eles.length) {
-                            n = 0; ele.style.transition = "none"; 
-                            ele.querySelector("img").src = this.imgs[this.idx].src;
-                            this.idx = (this.idx + 1) % this.imgs.length;
+                            n = 0; ele.style.transition = "none";
+                            ele.dataset.idx = nextBackIdx;
+                            ele.querySelector("img").src = this.srcs[nextBackIdx];
                         } else {
-                            n += 1; ele.style.transition = "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)"; 
+                            n += 1; ele.style.transition = "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)";
                         }
                         ele.style.zIndex = n; ele.style.transform = this.td[n]; ele.n = n;
-                        if(n===5) ele.classList.add('active-card'); else ele.classList.remove('active-card');
+                        ele.classList.toggle('active-card', n === 5);
                     });
-                }
+                    this.updateCounter();
+                },
+                prev() {
+                    if (!this.eles.length) return;
+                    const len = this.srcs.length;
+                    this.frontIdx = (this.frontIdx - 1 + len) % len;
+                    const newFrontIdx = this.frontIdx;
+                    this.eles.forEach((ele) => {
+                        let n = ele.n;
+                        if (n - 1 < 0) {
+                            n = this.eles.length - 1; ele.style.transition = "none";
+                            ele.dataset.idx = newFrontIdx;
+                            ele.querySelector("img").src = this.srcs[newFrontIdx];
+                        } else {
+                            n -= 1; ele.style.transition = "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)";
+                        }
+                        ele.style.zIndex = n; ele.style.transform = this.td[n]; ele.n = n;
+                        ele.classList.toggle('active-card', n === 5);
+                    });
+                    this.updateCounter();
+                },
+                move() { this.next(); }
             };
         }
 
         const photoImages = []; for(let i=1; i<=14; i++) photoImages.push(`摄影作品/${i}.jpg`);
         window.photoPoker = createPokerApp('photo-poker-container', photoImages);
+
+        window.photoGallery = {
+            srcs: photoImages, curIdx: 0, inited: false, touchStartX: 0,
+            init() {
+                if (window.photoPoker) window.photoPoker.init();
+                if (this.inited) return;
+                this.inited = true;
+                const thumbs = $('plb-thumbs');
+                if (thumbs) {
+                    thumbs.innerHTML = this.srcs.map((src, i) => `
+                        <button class="plb-thumb" data-idx="${i}" onclick="photoGallery.go(${i})" aria-label="第 ${i + 1} 张">
+                            <img src="${src}" loading="lazy" alt="">
+                        </button>
+                    `).join('');
+                }
+                const stage = $('plb-stage');
+                if (stage) {
+                    stage.addEventListener('touchstart', e => { this.touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+                    stage.addEventListener('touchend', e => {
+                        const dx = e.changedTouches[0].clientX - this.touchStartX;
+                        if (Math.abs(dx) > 42) this.step(dx < 0 ? 1 : -1);
+                    }, { passive: true });
+                }
+            },
+            open(idx) {
+                this.init();
+                this.go(idx);
+                const lb = $('photo-lightbox');
+                if (lb) lb.classList.add('show');
+            },
+            close() {
+                const lb = $('photo-lightbox');
+                if (lb) lb.classList.remove('show');
+            },
+            step(delta) {
+                const len = this.srcs.length;
+                this.go((this.curIdx + delta + len) % len);
+            },
+            go(idx) {
+                const len = this.srcs.length;
+                this.curIdx = ((idx % len) + len) % len;
+                const src = this.srcs[this.curIdx];
+                if ($('plb-img')) $('plb-img').src = src;
+                if ($('plb-ambient')) $('plb-ambient').style.backgroundImage = `url('${src}')`;
+                if ($('plb-badge')) $('plb-badge').textContent = `🎞️ NO.${String(this.curIdx + 1).padStart(2, '0')} / ${String(len).padStart(2, '0')}`;
+                const thumbs = document.querySelectorAll('#plb-thumbs .plb-thumb');
+                thumbs.forEach((t, i) => {
+                    const active = i === this.curIdx;
+                    t.classList.toggle('active', active);
+                    if (active) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                });
+            }
+        };
 
         window.vinylPlayer = {
             tracks: [
@@ -1714,7 +2131,7 @@
         function initApp() {
             const schoolGallery = document.getElementById('school-gallery'); if(schoolGallery) window.bindDragScroll(schoolGallery);
             initTransparencyToggle(); initSiteRunTime(); initGreetingAnimation(); initCardEffects(); 
-            if (window.vinylPlayer) window.vinylPlayer.init(); if (window.photoPoker) window.photoPoker.init();
+            if (window.vinylPlayer) window.vinylPlayer.init(); if (window.photoGallery) window.photoGallery.init();
             
             setTimeout(() => {
                 pageLoading.out();
