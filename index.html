@@ -547,7 +547,7 @@
             <div class="home-article-list">
 
                 <article class="article-card scroll-reveal" onclick="navTo('resume')">
-                    <div class="article-cover"><img src="10001.webp" fetchpriority="high" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23cbd5e1%22 /><text x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23475569%22 text-anchor=%22middle%22 dy=%22.3em%22>图片丢失</text></svg>'"></div>
+                    <div class="article-cover"><img src="about-cover.webp" fetchpriority="high" style="object-position: 62% center;" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23cbd5e1%22 /><text x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23475569%22 text-anchor=%22middle%22 dy=%22.3em%22>图片丢失</text></svg>'"></div>
                     <div class="article-info">
                         <div class="article-meta"><span>📅 2026-03</span> <span>🏷️ PROFILE</span></div>
                         <h3 class="article-title">👨‍💻 ABOUT ME // 代码行者</h3>
@@ -649,7 +649,7 @@
             <div class="poker-gallery-container" id="photo-poker-container" onclick="photoPoker.next()" title="点击翻下一张"></div>
             <div class="poker-dock">
                 <button class="poker-dock-btn" onclick="photoPoker.prev()">← 上一张</button>
-                <span class="poker-counter" id="poker-counter">01 / 14</span>
+                <span class="poker-counter" id="poker-counter">01 / 16</span>
                 <button class="poker-dock-btn" onclick="photoPoker.next()">下一张 →</button>
                 <button class="poker-dock-btn poker-dock-primary" onclick="photoGallery.open(photoPoker.currentIndex())">🔍 查看完整原图</button>
             </div>
@@ -867,7 +867,7 @@
     <div id="photo-lightbox" class="photo-lightbox" onclick="photoGallery.close()">
         <div class="plb-ambient" id="plb-ambient"></div>
         <div class="plb-top" onclick="event.stopPropagation()">
-            <span class="plb-badge" id="plb-badge">🎞️ NO.01 / 14</span>
+            <span class="plb-badge" id="plb-badge">🎞️ NO.01 / 16</span>
             <button class="plb-close" onclick="photoGallery.close()" aria-label="关闭大图">✕</button>
         </div>
         <div class="plb-stage" id="plb-stage" onclick="event.stopPropagation()">
@@ -1693,7 +1693,8 @@
             };
         }
 
-        const photoImages = []; for(let i=1; i<=14; i++) photoImages.push(`摄影作品/${i}.jpg`);
+        // 竖屏精选按色彩梯度（翠绿→暮霞→晴空蓝→深蓝夜幕）置前，其余横屏顺接冷暖色阶
+        const photoImages = [14, 8, 15, 2, 13, 16, 10, 3, 1, 9, 4, 11, 5, 6, 7, 12].map(n => `摄影作品/${n}.jpg`);
         window.photoPoker = createPokerApp('photo-poker-container', photoImages);
 
         window.photoGallery = {
@@ -2058,7 +2059,7 @@
                 activeCard = card;
                 card.classList.add('is-popped');
 
-                if (imgEl && glassImg) glassImg.src = imgEl.getAttribute('src') || '';
+                if (imgEl && glassImg) { glassImg.src = imgEl.getAttribute('src') || ''; glassImg.style.objectPosition = imgEl.style.objectPosition || 'center'; }
                 if (glassTag) glassTag.textContent = metaSpans.length ? metaSpans[metaSpans.length - 1].textContent.trim() : '3D PREVIEW';
                 if (glassTitle) glassTitle.textContent = titleEl ? titleEl.textContent.trim() : '';
 
